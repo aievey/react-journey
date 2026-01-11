@@ -6,10 +6,11 @@ const Head = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-light mb-4 text-shadow-sm">
             <span className="text-purple-600">aievey</span>&apos;s Projects
-            Portfolio!
+            Gallery!
           </h1>
           <p className="text-xl mb-8">
-            A collection of my work and side projects
+            A collection of all my projects I made throughout my learning
+            journey.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             <span className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">

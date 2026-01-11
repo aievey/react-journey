@@ -37,7 +37,7 @@ const Footer = () => {
 
           <div className="text-center md:text-right">
             <p>
-              © {new Date().getFullYear()} My Projects Portfolio. All rights
+              © {new Date().getFullYear()} My Projects Gallery. All rights
               reserved.
             </p>
             <p className="text-sm mt-1 flex justify-center">

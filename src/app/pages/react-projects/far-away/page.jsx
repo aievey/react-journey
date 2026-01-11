@@ -1,4 +1,5 @@
 import Image from "next/image";
+// import style from "./travel.module.css";
 export const metadata = {
   title: "Far-away",
 };
@@ -15,8 +16,27 @@ const Logo = () => {
 // ------------------------
 const Form = () => {
   return (
-    <div className="my-2 rounded-xl bg-[#e5771f] py-5 flex items-center justify-center gap-2">
-      <h2>📦 Add to packing list!</h2>
+    <div className="rounded-xl flex items-center justify-center fixed bottom-3 w-screen max-w-145 bg-white/20 py-5 px-5 backdrop-blur-2xl">
+      <div>
+        <h2 className="mb-4 text-amber-100 font-medium text-xl">
+          📦 Add to packing list!
+        </h2>
+        <form className="flex items-center justify-center gap-2">
+          <select className="rounded-2xl py-1 px-4 bg-white">
+            {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => (
+              <option value={num} key={num}>
+                {num}
+              </option>
+            ))}
+          </select>
+          <input
+            className="rounded-2xl py-1 px-2 bg-white"
+            type="text"
+            placeholder="item..."
+          />
+          <button className="rounded-2xl py-1 px-4 bg-white">Add</button>
+        </form>
+      </div>
     </div>
   );
 };
@@ -26,6 +46,7 @@ const Form = () => {
 const initialItems = [
   { id: 1, description: "Passports", quantity: 2, packed: false },
   { id: 2, description: "Socks", quantity: 12, packed: false },
+  { id: 3, description: "Socks", quantity: 12, packed: false },
 ];
 // --------------
 // item component
@@ -99,18 +120,18 @@ const FarAway = () => {
         <Image
           src="/far-away.jpg"
           fill
-          quality={80}
+          quality={75}
           alt="background"
           priority
           className="object-cover opacity-80"
         />
       </div>
-      <div className="pt-14 px-4 w-ful min-h-240 w-cover grid grid-rows-[auto_auto_1fr_auto] ">
+      <div className="pt-14 px-4 min-h-240 w-cover grid grid-rows-[auto_auto_1fr_auto] ">
         <Logo />
         <Stats />
         <PackingList />
-        <Form />
       </div>
+      <Form />
     </div>
   );
 };
